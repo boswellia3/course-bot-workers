@@ -1,0 +1,169 @@
+/* Exam page. The host CSP forbids inline styles, so every visual state is a class here.
+   Monochrome textbook layout: white paper and black ink, serif body with bold sans headings,
+   black rules, and ruled answer boxes. Stays light even in system dark mode. */
+:root{--bg:#FFFFFF;--paper:#FFFFFF;--ink:#111111;--muted:#5F5F5F;--line:#C9C9C9;--rule:#111111;--shade:#F2F2F2;--top:rgba(255,255,255,.96);color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho","YuMincho","BIZ UDPMincho",serif;font-size:16.5px;line-height:1.95}
+h1,h2,h3,h4,summary,button,.top,.tabs,.crumbs,.chip,.meta,.st,.plabel,.step .k,.ans-k,.btn,.pager,.exambar,.modes,.t-y,.t-t,.p-y,.p-t,.p-k,.p-links,.pnav,.foot-nav,.toolbar{font-family:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",system-ui,sans-serif}
+a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+main{max-width:720px;margin:0 auto;padding:8px 18px 72px}
+p{margin:.4em 0}
+ul{padding-left:1.3em;margin:.4em 0}
+hr{border:0;border-top:1px solid var(--rule);margin:14px 0}
+.muted{color:var(--muted)}
+.small{font-size:13px;line-height:1.7}
+
+/* Top: the course name, problem numbers as plain tabs, the current one underlined. */
+.top{position:sticky;top:0;z-index:20;background:var(--top);border-bottom:1px solid var(--rule)}
+.top-in{max-width:720px;margin:0 auto;padding:10px 18px 2px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:14px}
+.top-t{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.top-y{color:var(--muted);white-space:nowrap;margin-left:8px;font-size:12px}
+.tabs{max-width:720px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs-in{display:flex;gap:2px;padding:2px 12px 0;width:max-content}
+.tabs a{display:inline-block;padding:5px 10px 7px;color:var(--muted);font-size:14px;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+
+/* Header: like the first page of a chapter. */
+.hero{padding:26px 0 10px;border-bottom:2px solid var(--rule);margin-bottom:6px}
+.crumbs{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.hero h1{font-size:28px;font-weight:700;line-height:1.35;margin:6px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:10px}
+.chip{font-size:12px;color:var(--muted)}
+.chip+.chip::before{content:"／";margin-right:14px;color:var(--line)}
+.chip.engine{color:var(--ink)}
+.headline{font-size:17px;font-weight:700;margin:12px 0 4px}
+.overall{margin:0 0 10px}
+.note{font-size:12.5px;color:var(--muted);border:1px solid var(--line);padding:10px 14px;line-height:1.7}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.toolbar button{font-size:13px;padding:6px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
+.toolbar button:hover{background:var(--ink);color:var(--paper)}
+
+/* A problem: 【問1】 under a rule, no box. */
+.card{padding:22px 0 14px;margin:0;border-bottom:1px solid var(--line);scroll-margin-top:110px}
+.card-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.card-h h2{font-size:21px;font-weight:700;margin:0}
+.card-h h2::before{content:"【"}
+.card-h h2::after{content:"】"}
+.card h3{font-size:13px;font-weight:700;letter-spacing:.08em;margin:18px 0 8px;color:var(--muted)}
+.meta{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--muted)}
+.stars{color:var(--ink);letter-spacing:1px}
+.st{font-size:11.5px;padding:0 6px;border:1px solid var(--line);color:var(--muted)}
+.st-ok{color:var(--ink);border-color:var(--rule)}
+.st-bad{font-weight:700;color:var(--ink);border-color:var(--rule)}
+.comment{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+.btn{display:inline-block;font-size:13px;padding:6px 14px;border:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.photo{display:block;max-width:100%;border:1px solid var(--line);margin:8px 0}
+
+/* Statement, then each part: (1) in bold, hint / answer / solution under it. */
+.statement{padding:2px 0 8px}
+.statement p:first-child{margin-top:0}
+.part{padding:12px 0 8px;scroll-margin-top:110px}
+.part+.part{border-top:1px dotted var(--line)}
+.part-q{display:flex;gap:10px;align-items:flex-start}
+.plabel{flex:0 0 auto;font-weight:700;font-size:15px;margin-top:1px}
+.ptext{flex:1;min-width:0}
+.ptext p{margin:0 0 .3em}
+.pre{margin:8px 0}
+
+/* Figure SVG */
+.fig{margin:12px 0 4px;padding:0;text-align:center}
+.fig img{display:block;width:100%;height:auto;background:#FFFFFF;border:1px solid var(--line)}
+.fig figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* ヒント → 解答 → 解説: plain text buttons that open into ruled blocks. */
+.reveal{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.reveal details{flex:0 0 auto;min-width:0}
+.reveal details[open]{flex:1 1 100%}
+summary{list-style:none;cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:6px;padding:4px 12px;font-size:14px;font-weight:700;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"▸";font-size:12px;transition:transform .15s}
+details[open]>summary::after{transform:rotate(90deg)}
+summary:hover{background:var(--shade)}
+details[open]>summary{background:var(--ink);color:var(--paper)}
+.hint,.plan{margin:8px 0 4px}
+.hint>summary,.plan>summary{border-style:dashed;font-weight:400}
+.r-body{margin-top:8px;padding:12px 16px;overflow-x:auto}
+.hint .r-body,.plan .r-body{background:var(--shade)}
+.r-ans .r-body{border:2px solid var(--rule)}
+.r-sol .r-body{border-left:2px solid var(--rule);padding-left:14px}
+.r-body p:first-child{margin-top:0}
+.r-body p:last-child{margin-bottom:0}
+.answers{display:flex;flex-direction:column;gap:6px}
+.ans-row{display:flex;gap:12px;align-items:baseline}
+.ans-k{font-weight:700;font-size:12px;color:var(--muted);flex:0 0 auto}
+.ans-v{font-weight:700;font-size:18px;min-width:0}
+
+/* Worked solution: 方針 / 計算 / 答 as labelled steps */
+.step{display:grid;grid-template-columns:auto 1fr;gap:12px;margin:8px 0}
+.step .k{font-size:12px;font-weight:700;padding:0 6px;border:1px solid var(--rule);height:fit-content;margin-top:6px;white-space:nowrap}
+.step .v{min-width:0}
+.step .v p{margin:0 0 .35em}
+.step-ans .k{background:var(--ink);color:var(--paper)}
+.step-ans .v{font-weight:700}
+.foot{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:12px}
+.pnav{display:flex;justify-content:space-between;font-size:14px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+
+/* Related papers: a plain index. */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 16px}
+.tile{display:flex;flex-direction:column;gap:2px;padding:10px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.tile:hover .t-t{text-decoration:underline}
+.t-y{font-weight:700;font-size:18px;line-height:1.2}
+.t-t{font-size:13px;font-weight:700}
+.t-h{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
+ul.plain{list-style:none;padding:0;margin:0;font-size:13.5px}
+ul.plain li{padding:8px 0;border-bottom:1px solid var(--line)}
+ul.plain li:last-child{border-bottom:0}
+.foot-nav{display:flex;flex-direction:column;gap:6px;font-size:13px;margin:22px 0}
+
+/* KaTeX: wide formulas scroll sideways inside their own line instead of widening the page */
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.5em 0}
+h4{font-size:14.5px;font-weight:700;margin:14px 0 4px}
+.t-k{font-size:11px;color:var(--muted);margin-left:6px;vertical-align:2px}
+
+/* Modes: 1問ずつ / 本番 / 一覧 (body.mode-*, set by exam-init.js; without scripts the page stays the plain list) */
+[hidden]{display:none!important}
+.modes{display:inline-flex;flex:0 0 auto;border:1px solid var(--rule)}
+.modes button{font-size:12px;padding:2px 10px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.modes button+button{border-left:1px solid var(--rule)}
+.modes button.on{background:var(--ink);color:var(--paper)}
+body.mode-one .page{display:none}
+body.mode-one .page.cur{display:block}
+body.mode-one .pnav{display:none}
+body.mode-one main{padding-bottom:24px;min-height:calc(100vh - 170px)}
+.pager{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:720px;margin:0 auto;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:var(--top);border-top:1px solid var(--rule)}
+.pager button{font-size:15px;font-weight:700;padding:8px 18px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;min-width:92px}
+.pager button:last-child{background:var(--ink);color:var(--paper)}
+.pager button:disabled{opacity:.3;cursor:default}
+.pager .pos{font-size:14px;color:var(--ink)}
+.exambar{position:sticky;top:86px;z-index:15;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 0;padding:8px 14px;background:var(--paper);border:2px solid var(--rule)}
+.exambar .eb-t{font-size:13px;color:var(--muted)}
+.exambar .clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:22px;min-width:64px}
+.exambar button,.checkall button{font-size:13px;font-weight:700;padding:6px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
+.exambar button.primary,.checkall button.primary{background:var(--ink);color:var(--paper)}
+.exambar [data-act=check]{margin-left:auto}
+.checkall{text-align:center;margin:20px 0}
+.checkall button{font-size:16px;padding:10px 26px}
+body.mode-exam:not(.checked) .reveal,body.mode-exam:not(.checked):not(.hinting) .hint,body.mode-exam:not(.checked):not(.hinting) .plan{display:none}
+.hint-first{margin:2px 0 6px}
+body.mode-exam.checked .checkall,body.mode-exam.checked .exambar [data-act=check]{display:none}
+body.mode-exam .card,body.mode-exam .part{scroll-margin-top:160px}
+@media(max-width:480px){main{padding:4px 14px 60px}.hero h1{font-size:23px}.card-h h2{font-size:19px}.ans-v{font-size:17px}.modes button{padding:2px 8px}.top-y{display:none}.exambar{top:82px}body{font-size:16px}}
+
+/* All papers of a course (/bot/c/papers/<id>) */
+ul.papers{list-style:none;padding:0;margin:0}
+.paper{padding:12px 0;border-bottom:1px solid var(--line)}
+.paper:last-child{border-bottom:0}
+.p-main{display:flex;gap:12px;align-items:baseline}
+.p-y{font-weight:700;font-size:18px}
+.p-t{font-weight:700}
+.p-k{font-size:11px;padding:0 6px;border:1px solid var(--rule)}
+.p-label{font-size:13px;color:var(--muted);word-break:break-all}
+.p-links{display:flex;gap:16px;font-size:14px;margin-top:4px}
+.p-sol{font-weight:700}
+.p-note{font-size:12px;color:var(--muted);margin-top:2px}

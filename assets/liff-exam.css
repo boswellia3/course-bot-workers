@@ -1,0 +1,66 @@
+/* Exam viewer over LINE LIFF. Monochrome textbook style matching assets/exam.css:
+   serif body, bold sans labels, black rules, ruled answer boxes, square corners. */
+:root{--bg:#FFFFFF;--card:#FFFFFF;--line:#C9C9C9;--rule:#111111;--text:#111111;--muted:#5F5F5F;--shade:#F2F2F2;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;-webkit-text-size-adjust:100%;color-scheme:light}
+.lbl,h1,.sub,.count,.yc,.row,.tab,.steps,.meta,.part b,.hint .k,.ans .k,.ans .r>span,.btn,.note{font-family:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN",system-ui,sans-serif}
+main{padding:16px 16px 40px;max-width:640px;margin:0 auto}
+.lbl{font-size:12px;color:var(--muted);letter-spacing:.04em}
+h1{font-size:20px;line-height:1.4;margin:4px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--rule)}
+.sub{font-size:13px;color:var(--muted)}
+.rise{opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.rise.in{opacity:1;transform:none}
+/* exams: count and the fan of year cards (white index cards with a black edge) */
+.count{display:flex;align-items:baseline;gap:8px;margin:2px 0 6px}
+.count b{font-size:30px;font-variant-numeric:tabular-nums}
+.fan{position:relative;height:200px;margin:4px 0 10px;overflow:visible}
+.yc{position:absolute;left:50%;bottom:30px;width:64px;height:92px;margin-left:-32px;background:var(--card);border:1.5px solid var(--rule);display:flex;flex-direction:column;justify-content:space-between;padding:8px 6px;transform-origin:50% 320px;transform:rotate(0deg) translateY(40px);opacity:0;transition:transform .9s var(--ease),opacity .5s ease-out,background .2s;cursor:pointer}
+.yc.open{opacity:1;transform:rotate(var(--a)) translateY(0)}
+.yc b{font-size:15px}
+.yc i{font-style:normal;font-size:10px;font-weight:700}
+.yc small{font-size:11px;margin-top:-18px}
+.yc.unsolved{border-color:var(--line);color:var(--muted)}
+.yc.unsolved i{font-weight:400}
+.yc.pick{background:var(--text);color:var(--bg);transform:rotate(0deg) translateY(-24px) scale(1.15);z-index:5}
+.fan.picking .yc:not(.pick){opacity:0}
+.rows{display:grid;gap:0;margin-top:14px;border-top:1px solid var(--rule)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 2px;text-decoration:none;color:var(--text);border-bottom:1px solid var(--line)}
+.row b{font-size:15px;min-width:44px}
+.row span{flex:1;font-size:12px;color:var(--muted)}
+.row em{font-style:normal;font-size:12px;font-weight:700;border:1px solid var(--rule);padding:2px 8px}
+.row.unsolved em{border-color:transparent;color:var(--muted);font-weight:400}
+/* exam: tabs, steps, the problem */
+.tabs{display:flex;gap:2px;overflow-x:auto;margin:6px 0 12px;border-bottom:1px solid var(--rule)}
+.tab{flex:0 0 auto;font-size:13px;padding:6px 10px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted)}
+.tab.on{color:var(--text);font-weight:700;border-bottom-color:var(--rule)}
+.tab.done::after{content:"✓";margin-left:3px;font-size:11px}
+.card{padding:4px 0}
+.steps{display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:12px}
+.steps span{padding:2px 8px;color:var(--muted);border:1px solid var(--line);transition:background .4s,color .4s,border-color .4s}
+.steps span.on{background:var(--text);border-color:var(--text);color:var(--bg);font-weight:700}
+.steps i{font-style:normal;color:var(--muted)}
+.meta{font-size:12px;color:var(--muted);margin-bottom:8px}
+.stmt{font-size:15.5px;line-height:1.9}
+.part{display:flex;gap:8px;margin-top:8px}
+.part b{flex:0 0 auto}
+.panel{overflow:hidden;max-height:0;opacity:0;transition:max-height .7s var(--ease),opacity .5s ease-out,margin .5s}
+.panel.in{max-height:1200px;opacity:1;margin-top:14px}
+.hint{background:var(--shade);padding:10px 12px;font-size:14px;line-height:1.8}
+.hint .k,.ans .k{font-size:11px;font-weight:700;letter-spacing:.06em;margin-bottom:4px}
+.ans{border:2px solid var(--rule);padding:12px 14px}
+.ans .r{display:flex;gap:10px;align-items:baseline;margin:4px 0}
+.ans .r>span{color:var(--muted);font-size:13px;flex:0 0 auto}
+.ans .r>b{font-size:17px;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.btns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.btn{font-size:14px;font-weight:700;padding:9px 18px;border:1px solid var(--rule);background:var(--text);color:var(--bg);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--bg);color:var(--text);font-weight:400}
+a.btn{text-decoration:none;display:inline-block}
+.note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:16px}
+/* the first LIFF load: three breathing dots while the SDK moves on */
+.shell{display:flex;justify-content:center;padding-top:30vh}
+.think{display:flex;gap:8px}
+.think i{width:10px;height:10px;border-radius:50%;background:var(--text);animation:breathe 1.2s ease-in-out infinite}
+.think i:nth-child(2){animation-delay:.15s}.think i:nth-child(3){animation-delay:.3s}
+@keyframes breathe{0%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1.1)}}
+.katex{font-size:1.02em}

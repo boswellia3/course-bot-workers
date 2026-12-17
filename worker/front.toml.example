@@ -1,0 +1,18 @@
+# Front-desk Worker: responds 200 to LINE webhooks immediately and forwards to the main bot Worker via service binding.
+# Optional secrets (only for instant typing indicator):
+#   npx wrangler secret put LINE_CHANNEL_SECRET -c worker/front.toml
+#   npx wrangler secret put LINE_CHANNEL_ACCESS_TOKEN -c worker/front.toml
+# Deploy: npx wrangler deploy -c worker/front.toml
+name = "course-bot-hook"
+main = "front.mjs"
+compatibility_date = "2025-10-11"
+workers_dev = true
+# Custom domain route (replace with your own domain and zone).
+routes = [{ pattern = "bot.example.com/*", zone_name = "example.com" }]
+
+[[services]]
+binding = "BOT"
+service = "course-bot"
+
+[observability]
+enabled = true

@@ -1,0 +1,9 @@
+# Copy to worker/.dev.vars for local dev (never commit .dev.vars)
+LINE_CHANNEL_SECRET=your_line_channel_secret
+LINE_CHANNEL_ACCESS_TOKEN=your_line_channel_access_token
+LINE_LOGIN_CHANNEL_ID=your_line_login_channel_id
+GEMINI_API_KEYS=your_gemini_key_1,your_gemini_key_2
+WIKI_SESSION_SECRET=replace_with_random_32byte_hex
+WIKI_HANDLE_SALT=replace_with_random_salt
+INBOX_KEY=replace_with_random_admin_token
+LINE_DISCORD_WEBHOOK=

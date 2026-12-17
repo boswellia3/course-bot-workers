@@ -1,0 +1,24 @@
+{
+  "name": "course-bot-workers",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "node worker/build.mjs",
+    "rebundle": "node worker/rebundle.mjs",
+    "deploy": "wrangler deploy -c worker/wrangler.toml",
+    "deploy:front": "wrangler deploy -c worker/front.toml",
+    "preview": "wrangler dev -c worker/wrangler.toml"
+  },
+  "dependencies": {
+    "mathjax-full": "^3.2.1",
+    "sharp": "^0.35.3"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.11",
+    "wrangler": "^4.156.0"
+  }
+}

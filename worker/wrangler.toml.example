@@ -1,0 +1,37 @@
+# Main CourseBot Worker on Cloudflare Workers (free plan). Build first: npm run build
+# Secrets (set with `npx wrangler secret put <NAME> -c worker/wrangler.toml`):
+#   LINE_CHANNEL_SECRET, LINE_CHANNEL_ACCESS_TOKEN, LINE_LOGIN_CHANNEL_ID,
+#   GEMINI_API_KEYS, WIKI_SESSION_SECRET, WIKI_HANDLE_SALT, INBOX_KEY, LINE_DISCORD_WEBHOOK
+name = "course-bot"
+main = "../dist/worker.mjs"
+no_bundle = true
+compatibility_date = "2025-10-11"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+find_additional_modules = true
+rules = [{ type = "Data", globs = ["vfs/*.bin"], fallthrough = false }]
+
+[vars]
+BOT_LLM = "auto"
+LINE_PAGE_BASE = "https://bot.example.com/bot/c/"
+LINE_REVIEW_LOG = "/d1/bot-reviews.jsonl"
+INTENT_INDEX_FILE = "/d1/intent-index.jsonl"
+EXAM_FIGURES_DIR = "/bundle/exam-figures"
+EXAM_TRENDS_DIR = "/bundle/exam-trends"
+
+[assets]
+directory = "../dist/static"
+binding = "ASSETS"
+run_worker_first = ["/bot/assets/study/*.mp4", "/bot/media/*"]
+
+[[kv_namespaces]]
+binding = "INBOX"
+id = "YOUR_KV_NAMESPACE_ID"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "course-bot"
+database_id = "YOUR_D1_DATABASE_ID"
+
+[observability]
+enabled = true

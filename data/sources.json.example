@@ -1,0 +1,5 @@
+{
+  "_": "リポジトリ外に置く大容量データ（過去問原本・音声など）のパス設定。data/sources.json にコピーして設定してください。",
+  "examWork": "./local-data/exam-work",
+  "mediaData": "./local-data/media-data"
+}
